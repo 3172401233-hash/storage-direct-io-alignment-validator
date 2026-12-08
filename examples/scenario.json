@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "description": "Pure in-memory O_DIRECT alignment and asynchronous completion scenario. No device is opened.",
+  "blockSize": 512,
+  "pageSize": 4096,
+  "strict": false,
+  "queue": [
+    {
+      "id": "direct-4k",
+      "offset": 0,
+      "buffer": 4096,
+      "length": 4096
+    },
+    {
+      "id": "partial-head-tail",
+      "offset": 100,
+      "buffer": 4096,
+      "length": 8500
+    },
+    {
+      "id": "single-block-fallback",
+      "offset": 120,
+      "buffer": 12288,
+      "length": 256
+    },
+    {
+      "id": "buffer-misaligned",
+      "offset": 0,
+      "buffer": 8209,
+      "length": 4096
+    },
+    {
+      "id": "strict-einval",
+      "offset": 333,
+      "buffer": 4096,
+      "length": 4096,
+      "strict": true
+    },
+    {
+      "id": "eio-retry",
+      "offset": 0,
+      "buffer": 16384,
+      "length": 4096
+    },
+    {
+      "id": "duplicate-completion",
+      "offset": 0,
+      "buffer": 20480,
+      "length": 4096
+    }
+  ],
+  "completions": [
+    {
+      "id": "direct-4k",
+      "bytes": 4096,
+      "pages": [4096]
+    },
+    {
+      "id": "partial-head-tail",
+      "bytes": 8500,
+      "pages": [4096, 8192, 12288, 512]
+    },
+    {
+      "id": "single-block-fallback",
+      "bytes": 256,
+      "pages": [12288]
+    },
+    {
+      "id": "buffer-misaligned",
+      "bytes": 4096,
+      "pages": [8192]
+    },
+    {
+      "id": "duplicate-completion",
+      "bytes": 4096,
+      "pages": [20480]
+    },
+    {
+      "id": "duplicate-completion",
+      "bytes": 4096,
+      "pages": [20480]
+    },
+    {
+      "id": "ghost-completion",
+      "pages": [9999]
+    }
+  ],
+  "errors": [
+    {
+      "id": "eio-retry",
+      "error": {
+        "code": "EIO",
+        "errno": 5,
+        "message": "simulated block device I/O error"
+      }
+    },
+    {
+      "id": "direct-4k",
+      "error": {
+        "code": "ETIMEDOUT",
+        "errno": 110,
+        "message": "simulated late completion timeout"
+      }
+    },
+    {
+      "id": "ghost-error",
+      "error": {
+        "code": "EIO",
+        "errno": 5,
+        "message": "simulated orphan error"
+      }
+    }
+  ]
+}

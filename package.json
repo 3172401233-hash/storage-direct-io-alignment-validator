@@ -1,0 +1,34 @@
+{
+  "name": "storage-direct-io-alignment-validator",
+  "version": "1.2.0",
+  "description": "Pure in-memory O_DIRECT alignment, implicit fallback, async completion residual, error attribution audit and recovery planner",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./alignment": "./lib/alignment.js",
+    "./engine": "./lib/engine.js",
+    "./scenario": "./lib/scenario.js",
+    "./report": "./lib/report.js"
+  },
+  "bin": {
+    "direct-io-check": "./bin/direct-io-check.js"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "test": "node --expose-gc --test",
+    "check:example": "node bin/direct-io-check.js examples/scenario.json --json",
+    "check:text": "node bin/direct-io-check.js examples/scenario.json",
+    "check:stress": "node bin/direct-io-check.js examples/stress-scenario.json"
+  },
+  "keywords": [
+    "o_direct",
+    "alignment",
+    "async-io",
+    "node:test",
+    "simulation"
+  ],
+  "license": "MIT"
+}

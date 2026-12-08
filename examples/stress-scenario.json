@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "description": "Mixed page sizes, offsets, queue depths and interleaved success/failure events. Pure in-memory audit; no device is opened.",
+  "blockSize": 512,
+  "pageSize": 4096,
+  "strict": false,
+  "events": [
+    { "type": "queue", "request": { "id": "r-direct-4k", "offset": 0, "buffer": 4096, "length": 4096 } },
+    { "type": "queue", "request": { "id": "r-head-tail", "offset": 100, "buffer": 12288, "length": 8500 } },
+    {
+      "type": "queue",
+      "request": {
+        "id": "r-direct-16k-page",
+        "offset": 4096,
+        "buffer": 16384,
+        "length": 16384,
+        "blockSize": 4096,
+        "pageSize": 16384
+      }
+    },
+    { "type": "queue", "request": { "id": "r-misalign-buffer", "offset": 0, "buffer": 8209, "length": 4096 } },
+    {
+      "type": "queue",
+      "request": { "id": "r-strict-einval", "offset": 333, "buffer": 4096, "length": 4096, "strict": true }
+    },
+    { "type": "queue", "request": { "id": "r-eio-wrong-buffer", "offset": 0, "buffer": 32768, "length": 4096 } },
+    { "type": "completion", "id": "r-direct-4k", "bytes": 4096, "pages": [4096] },
+    { "type": "completion", "id": "r-head-tail", "bytes": 8500, "pages": [12288, 16384, 20480, 512] },
+    {
+      "type": "error",
+      "id": "r-eio-wrong-buffer",
+      "buffer": 65536,
+      "error": { "code": "EIO", "errno": 5, "message": "injected device error attributed to a foreign buffer" }
+    },
+    { "type": "completion", "id": "r-strict-einval", "pages": [4096] },
+    { "type": "completion", "id": "r-direct-16k-page", "bytes": 16384, "pages": [16384] },
+    { "type": "completion", "id": "r-ghost", "pages": [9999] },
+    { "type": "completion", "id": "r-direct-4k", "bytes": 4096, "pages": [4096] },
+    { "type": "error", "id": "r-misalign-buffer", "pages": [8192], "error": { "code": "EIO", "errno": 5 } },
+    { "type": "error", "id": "r-ghost-error", "error": { "code": "EIO", "errno": 5 } }
+  ]
+}
